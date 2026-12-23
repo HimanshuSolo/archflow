@@ -1,0 +1,49 @@
+# Java
+*.class
+*.jar
+*.war
+*.ear
+**/target/
+
+# Maven Wrapper
+!.mvn/wrapper/maven-wrapper.jar
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Spring local configuration
+**/application-local.properties
+**/application-local.yml
+**/application-local.yaml
+
+# Private keys
+*.pem
+*.key
+*.p12
+*.jks
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+logs/
+
+# Next.js
+node_modules/
+.next/
+out/
+.vercel/
+
+# Testing
+coverage/
+
+# Operating system
+.DS_Store
+Thumbs.db
