@@ -1,14 +1,16 @@
 package com.archflow.identity.controller;
 
 import com.archflow.identity.domain.User;
+import com.archflow.identity.dto.RegisterRequest;
+import com.archflow.identity.dto.RegisterResponse;
 import com.archflow.identity.service.UserRegistrationService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @RequestMapping("/api/v1/auth")
@@ -22,15 +24,9 @@ public class AuthController {
 
     @PostMapping("/register")
     @ResponseStatus(HttpStatus.CREATED)
-    public User register(@RequestBody RegisterRequest request) {
-        try {
-            return registrationService.register(request.email(), request.fullName());
-        } catch (IllegalArgumentException exception) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST, exception.getMessage(), exception);
-        }
-    }
+    public RegisterResponse register(@Valid @RequestBody RegisterRequest request) {
+        User user = registrationService.register(request.email(), request.fullName());
+        return new RegisterResponse(user.getEmail(), user.getFullName());
 
-    public record RegisterRequest(String email, String fullName) {
     }
 }

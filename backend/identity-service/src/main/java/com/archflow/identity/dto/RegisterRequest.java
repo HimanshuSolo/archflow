@@ -1,0 +1,15 @@
+package com.archflow.identity.dto;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+
+
+public record RegisterRequest(
+    @NotBlank(message = "Email must not be blank")
+    @Email(message = "Email must be valid")
+    String email,
+
+    @NotBlank(message = "Full name must not be blank")
+    String fullName
+){
+}
