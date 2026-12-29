@@ -1,14 +1,17 @@
 package com.archflow.identity.service;
 
+import com.archflow.identity.PostgresTestConfiguration;
 import com.archflow.identity.domain.User;
 import com.archflow.identity.repository.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Import;
 
-import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @SpringBootTest
+@Import(PostgresTestConfiguration.class)
 class UserRegistrationServiceTest {
 
     private final UserRegistrationService registrationService;
@@ -30,6 +33,7 @@ class UserRegistrationServiceTest {
         User stored = userRepository.findByEmail(registered.getEmail())
                 .orElseThrow();
 
-        assertSame(registered, stored);
+        assertEquals(registered.getEmail(), stored.getEmail());
+        assertEquals(registered.getFullName(), stored.getFullName());
     }
 }
