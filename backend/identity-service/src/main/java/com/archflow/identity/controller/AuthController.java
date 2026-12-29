@@ -27,6 +27,5 @@ public class AuthController {
     public RegisterResponse register(@Valid @RequestBody RegisterRequest request) {
         User user = registrationService.register(request.email(), request.fullName());
         return new RegisterResponse(user.getEmail(), user.getFullName());
-
     }
 }
