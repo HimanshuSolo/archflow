@@ -6,11 +6,13 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import com.archflow.identity.service.DuplicateEmailException;
 
 import java.util.List;
 
 @RestControllerAdvice
 public class ApiExceptionHandler {
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ProblemDetail handleValidation(MethodArgumentNotValidException exception) {
         List<FieldViolation> errors = exception.getBindingResult()
@@ -26,7 +28,7 @@ public class ApiExceptionHandler {
         problem.setProperty("errors", errors);
         return problem;
     }
-    
+
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ProblemDetail handleUnreadableBody() {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(
@@ -34,6 +36,14 @@ public class ApiExceptionHandler {
         problem.setTitle("Invalid request body");
         return problem;
     }
+
+    @ExceptionHandler(DuplicateEmailException.class)
+public ProblemDetail handleDuplicateEmail(DuplicateEmailException exception) {
+    ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+            HttpStatus.CONFLICT, exception.getMessage());
+    problem.setTitle("Registration conflict");
+    return problem;
+}
 
     public record FieldViolation(String field, String message) {
     }

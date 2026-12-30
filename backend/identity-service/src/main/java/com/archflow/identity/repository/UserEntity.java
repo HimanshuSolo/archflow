@@ -24,6 +24,9 @@ public class UserEntity {
     @Column(name = "full_name", nullable = false)
     private String fullName;
 
+    @Column(name = "password_hash")
+    private String passwordHash;
+
     protected UserEntity() {
         // default constructor for jpa...
     }
@@ -38,5 +41,8 @@ public class UserEntity {
     }
     public String getFullName(){
         return fullName;
+    }
+    public String getPasswordHash(){
+        return passwordHash;
     }
 }

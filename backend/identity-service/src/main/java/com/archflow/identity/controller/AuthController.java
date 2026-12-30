@@ -25,7 +25,7 @@ public class AuthController {
     @PostMapping("/register")
     @ResponseStatus(HttpStatus.CREATED)
     public RegisterResponse register(@Valid @RequestBody RegisterRequest request) {
-        User user = registrationService.register(request.email(), request.fullName());
+        User user = registrationService.register(request.email(), request.fullName(), request.password());
         return new RegisterResponse(user.getEmail(), user.getFullName());
     }
 }

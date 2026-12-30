@@ -6,12 +6,14 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
+import java.util.UUID;;
+
 public class InMemoryUserRepository implements UserRepository {
     private final Map<String, User> users = new ConcurrentHashMap<>();
 
     @Override
-    public void save(User user) {
-        users.put(user.getEmail(), user);
+    public boolean insertIfAbsent(User user, String passwordHash) {
+        return users.putIfAbsent(user.getEmail(), user) == null;
     }
 
     @Override

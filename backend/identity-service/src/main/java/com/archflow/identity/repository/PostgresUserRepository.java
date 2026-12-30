@@ -4,6 +4,7 @@ import com.archflow.identity.domain.User;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @Repository
 public class PostgresUserRepository implements UserRepository {
@@ -14,8 +15,9 @@ public class PostgresUserRepository implements UserRepository {
     }
 
     @Override
-    public void save(User user) {
-        jpaUserRepository.save(new UserEntity(user.getEmail(), user.getFullName()));
+    public boolean insertIfAbsent(User user, String passwordHash) {
+        return jpaUserRepository.insertIfAbsent(
+                UUID.randomUUID(), user.getEmail(), user.getFullName(), passwordHash) == 1;
     }
 
     @Override
